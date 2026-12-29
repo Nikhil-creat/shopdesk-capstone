@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ShopDesk: catalog manager with simulated login and product CRUD.">
 <title>ShopDesk Capstone</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
 <header><h1>ShopDesk</h1><div id="userbar" hidden><span id="who"></span> <span>Cart: <strong id="cart">0</strong></span> <button type="button" id="logout">Log out</button></div></header>
+<p><button type="button" id="theme">Switch theme</button></p>
 <main>
 <p id="status" role="status"></p>
 <section id="auth" aria-labelledby="auth-title">
@@ -23,11 +26,17 @@
 </section>
 <section id="app" aria-labelledby="cat-title" hidden>
 <h2 id="cat-title">Catalog</h2>
+<dl id="stats"></dl>
+<label class="row"><input type="checkbox" id="favs"> Show favourites only</label>
 <label for="search">Search</label><input type="search" id="search">
 <label for="category">Category</label><select id="category"></select>
 <label for="sort">Sort</label><select id="sort"><option value="">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
-<button type="button" id="new">Add product</button>
+<button type="button" id="new">Add product</button> <button type="button" id="export">Export JSON</button>
+<label for="import">Import products (JSON)</label><input type="file" id="import" accept=".json">
 <ul id="grid"></ul>
+<h2>Your cart</h2><ul id="lines"></ul><p>Total: <strong id="total">$0.00</strong></p>
+<button type="button" id="checkout">Place demo order</button>
+<h2>Order history</h2><ul id="orders"></ul>
 </section>
 <dialog id="editor" aria-labelledby="ed-title">
 <h2 id="ed-title">Product</h2>
@@ -35,6 +44,9 @@
 <label for="title">Title</label><input id="title" name="title" required>
 <label for="price">Price (USD)</label><input id="price" name="price" type="number" min="0" step="0.01" required>
 <label for="cat">Category</label><input id="cat" name="category" required>
+<label for="stock">Stock</label><input id="stock" name="stock" type="number" min="0" step="1" required>
+<label for="desc">Description</label><textarea id="desc" name="description" rows="3" maxlength="500"></textarea>
+<button type="button" id="ai">Write with AI</button> <p id="ai-status" role="status"></p>
 <button type="submit">Save</button> <button type="button" id="cancel">Cancel</button>
 </form>
 </dialog>

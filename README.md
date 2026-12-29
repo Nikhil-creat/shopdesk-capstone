@@ -29,3 +29,13 @@ Static site: import the repository in Vercel, framework "Other", no build comman
 
 ## Limitations
 Login is a simulation, not real security. Data stays in one browser.
+
+## Version 2
+- Stock and description fields, dashboard stats, favourites
+- Cart, demo checkout with stock update, order history
+- JSON export and import, light/dark theme, installable PWA
+- AI product descriptions through a Vercel function (`api/describe.js`)
+- Unit tests (`npm test`) and GitHub Actions
+
+### AI setup
+Add `GROQ_API_KEY` in Vercel project settings, then redeploy. The endpoint is public in this demo and has no rate limit, so use a free-tier key.
